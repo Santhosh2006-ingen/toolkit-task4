@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fleet Console Lite - InGen Dynamics Capstone</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 40px; background-color: #f8f9fa; color: #333; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { color: #0d6efd; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; }
+        .card { background: #e9ecef; padding: 15px; border-radius: 6px; margin-top: 20px; }
+        button { padding: 10px 20px; background-color: #0d6efd; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #0b5ed7; }
+        .status-ok { color: green; font-weight: bold; }
+        pre { background: #212529; color: #f8f9fa; padding: 15px; border-radius: 5px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 Fleet Console Lite Dashboard</h1>
+        <p>Capstone Dashboard for Fari Check-ins & System Telemetry</p>
+
+        <div class="card">
+            <h3>FastAPI Backend Connection</h3>
+            <button onclick="fetchStatus()">Test API Connection</button>
+            <p id="api-status">Status: Waiting for input...</p>
+            <pre id="json-output">// API Response will appear here</pre>
+        </div>
+    </div>
+
+    <script>
+        async function fetchStatus() {
+            const statusText = document.getElementById('api-status');
+            const jsonOutput = document.getElementById('json-output');
+            statusText.innerText = "Connecting to http://127.0.0.1:8000/...";
+            
+            try {
+                const response = await fetch('http://127.0.0.1:8000/');
+                const data = await response.json();
+                statusText.innerHTML = '<span class="status-ok">✔ Connection Successful!</span>';
+                jsonOutput.innerText = JSON.stringify(data, null, 2);
+            } catch (error) {
+                statusText.innerText = "❌ Connection Failed. Make sure FastAPI server is running.";
+                jsonOutput.innerText = error.toString();
+            }
+        }
+    </script>
+</body>
+</html>
